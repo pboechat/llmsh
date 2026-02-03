@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmsh"
+version = "0.1.0"
+description = "Yet another shell LLM chat"
+requires-python = ">=3.9"
+dependencies = [
+  "requests>=2.31",
+]
+
+[project.scripts]
+llmsh = "llmsh.llmsh:main"
+
+[tool.setuptools]
+packages = ["llmsh"]
