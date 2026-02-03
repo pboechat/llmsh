@@ -204,15 +204,17 @@ def stream_chat(messages: list) -> str:
 
         assistant_text_parts: list[str] = []
 
-        for raw_line in r.iter_lines(decode_unicode=True):
+        for raw_line in r.iter_lines(decode_unicode=False):
             if not raw_line:
                 continue
 
+            line = raw_line.decode("utf-8", errors="replace")
+
             # expect SSE lines like: "data: {...}" or "data: [DONE]"
-            if not raw_line.startswith("data:"):
+            if not line.startswith("data:"):
                 continue
 
-            data = raw_line[len("data:"):].strip()
+            data = line[len("data:"):].strip()
             if data == "[DONE]":
                 break
 
